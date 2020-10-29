@@ -14,7 +14,7 @@ atropos <- deepAtropos( t1, doPreprocessing = TRUE, verbose = TRUE )
 # Kelly Kapowski cortical thickness
 
 kkSegmentation <- atropos$segmentationImage
-kkSegmentation <- kkSegmentation[kkSegmentation == 4] <- 3
+kkSegmentation[kkSegmentation == 4] <- 3
 grayMatter <- atropos$probabilityImages[[3]] 
 whiteMatter <- atropos$probabilityImages[[4]] + atropos$probabilityImages[[5]]
 kk <- kellyKapowski( s = kkSegmentation, g = grayMatter, w = whiteMatter, 
